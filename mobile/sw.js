@@ -1,4 +1,4 @@
-const cache='biseoa-mobile-098'
+const cache='biseoa-mobile-0989'
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const r=await fetch('/mobile/',{cache:'reload'})
  if(!r.ok||r.redirected||!(await r.clone().text()).includes('id=offline65'))return
