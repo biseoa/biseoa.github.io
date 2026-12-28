@@ -399,12 +399,14 @@ async function closeNotices3(owner,map,token){
  if((await cache65('get',null,'access91'))?.pair===connection57.id+'|'+pc+'|'+owner)await cache65('delete',null,'access91')
  if(localStorage.getItem('lastBook2:'+owner)===pc)localStorage.removeItem('lastBook2:'+owner)
  for(const k of Object.keys(localStorage))if((k.startsWith('v3:biseo56:')||k.startsWith('biseo56:'))&&k.endsWith(':'+profile))localStorage.removeItem(k)
- sessionStorage.removeItem('wait99:'+pc);localStorage.removeItem(name)
+ sessionStorage.removeItem('wait99:'+pc);if(connection57?.device===pc)$('pending99')?.remove();localStorage.removeItem(name)
  }
 }
 function pendingCode3(op){
  let box=$('pending99')
+ if(box?.dataset.request===op)return
  if(!box){box=document.createElement('p');box.id='pending99';$('openForm').prepend(box)}
+ box.dataset.request=op
  box.style.cssText='padding:14px;background:#dcf7ed;color:#163f38;border:1px solid #76b6a8;text-align:center;border-radius:12px'
  const strong=document.createElement('strong');strong.textContent=op.slice(0,8);strong.style.cssText='display:block;letter-spacing:3px;font-size:24px'
  box.replaceChildren('일회용 연동 인증번호',strong,'PC의 연결 요청 확인에서 같은 번호일 때만 승인하세요.')
@@ -539,7 +541,7 @@ if(!gas57){
  $('login57').onclick=async()=>{
  if(!guard4(false))return
  sessionStorage.removeItem('resumeView4')
- if(!sessionStorage.getItem('invite96')&&valid85(connection57)&&sessionStorage.getItem('wait99:'+connection57.device)){if(!confirm('진행 중인 연동 승인을 중단하고 계정을 전환할까요?'))return;sessionStorage.removeItem('wait99:'+connection57.device)}
+ if(!sessionStorage.getItem('invite96')&&valid85(connection57)&&sessionStorage.getItem('wait99:'+connection57.device)){if(!confirm('진행 중인 연동 승인을 중단하고 계정을 전환할까요?'))return;sessionStorage.removeItem('wait99:'+connection57.device);$('pending99')?.remove()}
  if(!valid85(connection57))connection57=read85('localStorage','loginHint991')
  if(!valid85(connection57)){$('pair57').textContent='Google 로그인을 시작하려면 PC 설정 → 기본 → 휴대폰 연결 QR에서 새 일회용 QR을 스캔하세요.';return}
  if(location.origin+location.pathname!=='https://biseoa.01moon.win/mobile/'){$('status').textContent='PC의 새 휴대폰 연결 QR로 열어 주세요.';return}
@@ -745,11 +747,7 @@ async function ask96(){
  await upload57([{channel:'join96',op,pub,proof}],[])
  sessionStorage.removeItem('invite96')
  sessionStorage.setItem('wait99:'+inv.pc,op)
- const el=document.createElement('p')
- el.setAttribute('role','status')
- el.id='pending99'
- el.style.cssText='padding:12px;background:#dcf7ed;color:#163f38;font-weight:bold'
- $('openForm').prepend(el);pendingCode3(op)
+ waitStart99=Date.now();pendingCode3(op)
  })()
  try{await sending96}finally{sending96=null}
 }
@@ -1745,7 +1743,7 @@ let startRetry92,delay92=4000,waitStart99=Date.now()
 async function startDrive91(){
  if(doc||offline65()||$('password').value||$('appPin79').value)return
  const id=++attempt4
- if(!gas57)checking4()
+ if(!gas57&&!$('pending99'))checking4()
  const slow=setTimeout(()=>{if(!choosing2&&id===attempt4&&!doc&&$('unlock').hidden){
  $('retry4').hidden=false;$('status').textContent='잠금 설정을 확인 중이에요. 연결 상태를 확인하거나 다시 시도하세요.'
  }},8000)
@@ -1798,7 +1796,7 @@ async function resolveGate4(id){
  if(id!==attempt4||start72!==session)return
  if(!value.approved99?.includes(proof)){
  progress994('steps991',1);pendingCode3(pending);$('pair57').textContent='연결 승인 대기 중'
- $('pending99')?.remove()
+ $('status').textContent='PC에서 승인하면 자동으로 다음 단계로 넘어가요.'
  if(Date.now()-waitStart99<180000)startRetry92=setTimeout(startDrive91,6000)
  else {$('retry4').hidden=false;$('pair57').textContent+=' · 승인 후 잠금 설정 다시 확인을 누르세요.'}
  return
