@@ -2370,7 +2370,10 @@ $('title57').addEventListener('input',()=>{
 </script>
 
 <style>
-body>main>header:has(#prefs99:not([hidden])){position:sticky;top:0;z-index:8;background:var(--paper);padding-block:8px;gap:4px;justify-content:space-between;flex-wrap:wrap}
+body>main>header:has(#prefs99:not([hidden])){position:sticky;top:0;z-index:8;background:var(--paper);padding-block:8px;gap:4px;justify-content:flex-start;flex-wrap:wrap}
+body>main>header:has(#prefs99:not([hidden])) #lock{margin-left:auto}
+body>main>header:has(#prefs99:not([hidden])) #export56:not([hidden]){margin-left:auto}
+body>main>header:has(#prefs99:not([hidden])) #export56:not([hidden])+#lock{margin-left:0}
 body>main>header:has(#prefs99:not([hidden]))>div{font-size:clamp(13px,3.8vw,18px);white-space:nowrap;cursor:pointer}
 body>main>header:has(#prefs99:not([hidden])) #logo85{width:clamp(26px,8vw,40px);height:auto}
 body>main>header:has(#prefs99:not([hidden])) button{font-size:clamp(11px,3.1vw,14px);padding:9px clamp(3px,1.1vw,7px);margin:0}
