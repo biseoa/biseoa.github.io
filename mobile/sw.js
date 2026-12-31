@@ -1,7 +1,7 @@
-const cache='biseoa-mobile-999-27'
+const cache='biseoa-mobile-999-36'
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const r=await fetch('/mobile/',{cache:'reload'})
- if(!r.ok||r.redirected||!(await r.clone().text()).includes('수첩 사용 안내 · 0.999.27'))return
+ if(!r.ok||r.redirected||!(await r.clone().text()).includes('수첩 사용 안내 · 0.999.36'))return
  await (await caches.open(cache)).put('/mobile/',r);await self.skipWaiting()
 })()))
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
